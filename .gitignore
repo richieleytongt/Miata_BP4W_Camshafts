@@ -1,0 +1,11 @@
+#Ignore these files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.gz
+*.png
+*.bbl
+*.blg
+*.toc
