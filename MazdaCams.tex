@@ -54,32 +54,47 @@
 \tableofcontents
 \newpage
 
-\section{Abstract}
-
-The 1999 - 2000 Mazda Miata is a popular choice for entry-level motorsports. The engine installed (code: BP4W) was designed to be turbocharged from the factory but was only offered naturally aspirated except for a special edition in 2004. 
-Its reliability is proven by being driven for over half a million miles by several owners. Given its characteristics, and low price (2300 USD for our tester), it has become a very popular car for modifying and racing. 
-The Spec Miata series grows every year. However, unlike its Chevrolet counterparts, there is not a very large aftermarket for the engine. 
-There are distributors who sell OEM equivalent parts, but for an engine that is capable of making more power, the options were few and very expensive. 
-For this senior design project, development was partnered with Comp Cams to design, manufacture and test a new set of prototype camshafts for the BP4W engine.
-
-\section{Objective}
-
-The goal of this design is to create a competitive valvetrain package that is cost effective and gains extensive power and torque. 
-This product must be usable by a home mechanic and reliable enough for endurance racing, daily driving, and turbocharging. 
-
 \section{Introduction}
 
-In the aftermarket Miata industry, there are only two options for upgrading your camshafts. 
-First, run an exhaust cam on your intake because the exhaust cam is slightly larger. 
+The 1999 - 2000 Mazda Miata is a popular vehicle which motorsports enthusiasts widly celebrated for its handling characteristics. 
+Although, the engine installed, code: BP4W, was designed to be turbocharged from the factory, it was only offered naturally aspirated except for a special edition in 2004.
+Interestingly, this puts the engine in a unique place similar to the famous Toyota 2JZ platform where significant increases in power output could be achieved without compromising reliability.
+
+The engine's reliability is proven by its construction. 
+The engine block is cast iron, the valvetrain mechanism has no hydraulics, and there is ample piston-to-valve clearance, should a failure ever occur in the rubber timing belt.
+Given that, several owners have testified to completing over half a million miles without any major engine repairs. 
+Paired with its inline four-cylinder design, it is of little surprise that turbocharging has become ubiqutous for these systems in an effort to extract more power.
+
+Unlike its General Motors counterparts, there is only a small aftermarket for the engine since it was constructed a total of three years. 
+There are distributors who sell original equivalent parts, but they mainly focus on replacement gaskets, spark plugs, and other maintenance-related components.
+An uexplored area for development dwells in the valvetrain system.
+
+At the time of writing, in the aftermarket Miata industry, there are only two options for upgrading your valvetrain.
+First, install a separate exhaust camshaft on the intake side of the engine as the lobes of the exhaust cams are slightly larger. 
 This is a simple and cost effective solution, however, it can be difficult to procure just one camshaft and the reported power increase is hardly noticeable to the driver. 
-Second, is to go with a set of camshafts from a Japanese company called Maruha. This involves shipping your current camshafts to Japan and pairing their camshafts to a valve spring set that costs over 400 USD. 
-The total cost of this approach is about 1200 USD. 
+Second, is a set of camshafts from a Japanese company called Maruha. 
+This option involves shipping a customers current camshafts to Japan and pairing their camshafts to a valve spring set that costs over 400 USD.
+Factoring in additional supporting components and this setup has a cost close to 1200 USD before shipping. 
 It’s a high quality product but unfortunately does not beat the cost efficiency of turbocharging in the North American market.
 
+What is needed is a competitive valvetrain package that is cost efficient and builds upon the already positive characteristics of the engine design.
+This product must be suitable for both road and track use while remaining reliable and serving as a potential compliment to turbocharged applications.
+The following section details relevant background information, Section \ref{sec:premeas} shows what measurements and data were taken to begin understanding the system, Section \ref{sec:design} explains how the information from the previous section is used to design a new cam lobe, and Section \ref{sec:manufacturing} explains the manufacturing and installation process involved for the new valvetrain.
+Available results are described in Section \ref{sec:results} and the work is concluded in Section \ref{sec:conclusions}.
+
+\section{Background} \label{sec:background}
 \subsection{Power generation}
-In the search for horsepower an internal combustion engine is best modeled as an air pump, where the more air you move through it, the more power you can generate. 
-This is because of the stoichiometry requirements of combustion. For 1 part of fuel, we need 14.7 parts of air \citep{heywood1988internal}. 
-Injecting more fuel into the combustion chamber is no issue with fuel injection but changing airflow characteristics is the challenge for most power demands.
+In the search for increased power output, an internal combustion engine is best considered as an air pump, where the more air moving through it, the more power it can generate. 
+This is because of the stoichiometric requirements of gasoline combustion. For every 1 gram of fuel, 14.7 grams of air are needed to complete combustion \citep{heywood1988internal}. 
+Injecting more fuel into the combustion chamber is a simple task with fuel injection technology, but increasing the amount of air into the combustion chamber is the challenge.
+For the velocity of air traveling through an orifice is limited by the speed of sound \citep{NASA_Mach}.
+
+\subsection{Mazda BP4W valvetrain}
+The valvetrain system of an internal combustion engine (ICE), can vary significantly between applications.
+For the 1.8 liter, BP4W engine, the valvetrain installed is a dual overhead camshaft with a direct acting mechanical tappet setup seen often in high performance motorcycles \citep{Carden2007}.
+To review, as the camshaft rotates, the cam lobe directly pushes on the mechanical tappet which is sandwiched between the lobe and the stem of either an intake or exhaust valve.
+A valve spring resists this motion and as the cam lobe rotates beyond peak lift, it drives the valve closed.
+There are four valves per cylinder where two are dedicated for the intake of the air-fuel mixture while the remaining two are employed for the removal of exhaust gasses.
 
 \subsection{Valvetrain terminology}
 \begin{description}[style=nextline, labelwidth=3cm, leftmargin=4cm]
@@ -93,51 +108,52 @@ Injecting more fuel into the combustion chamber is no issue with fuel injection 
 Comp Cams is a very well-known company in the aftermarket automotive industry. They have been in business for decades and their specialty is performance valvetrain. Their market is typically for domestic automobiles (Ford, GM, FCA). 
 
 
-\section{Design}
+\section{Preliminary measurement} \label{sec:premeas}
 
-Questions to consider before continuation were the following. 
+% Questions to consider before continuation were the following. 
 
-\begin{enumerate}
-  \item Does anyone make this already?
-    \begin{itemize}
-      \item The closest competitor is the \href{http://www.maruhamotors.co.jp/miata/parts/na8fcam.html}{Maruha} cams. 
-    \end{itemize}
-  \item Does anyone make cam cores? 
-    \begin{itemize}
-      \item There were some leads from China but nothing that can be obtained easily. 
-      \item Required at least 1000 orders, and tooling costs.
-    \end{itemize}
-  \item How much power are they making? 
-    \begin{itemize}
-      \item They claim 180 HP but do not state if that is to the wheel or the crank.
-    \end{itemize}
-  \item What have people tried? 
-    \begin{itemize}
-      \item Several people have done their own regrinds, with little scientific approach. 
-      \item The result has been snapped camshafts, and lots of piston to valve clearance data. 
-    \end{itemize}
-  \item Why has no one done this yet? 
-    \begin{itemize}
-      \item Demand has only been slightly explored, most Miata owners skip camshafts and go straight to turbocharging. 
-      \item Cores are unavailable therefore only a regrind is feasible.
-    \end{itemize}
-  \item How much piston to valve clearance is available?
-    \begin{itemize}
-      \item About 10 mm of lift, and the critical area is valve to valve lift during overlap.
-    \end{itemize}
-\end{enumerate}
+% \begin{enumerate}
+%   \item Does anyone make this already?
+%     \begin{itemize}
+%       \item The closest competitor is the \href{http://www.maruhamotors.co.jp/miata/parts/na8fcam.html}{Maruha} cams. 
+%     \end{itemize}
+%   \item Does anyone make cam cores? 
+%     \begin{itemize}
+%       \item There were some leads from China but nothing that can be obtained easily. 
+%       \item Required at least 1000 orders, and tooling costs.
+%     \end{itemize}
+%   \item How much power are they making? 
+%     \begin{itemize}
+%       \item They claim 180 HP but do not state if that is to the wheel or the crank.
+%     \end{itemize}
+%   \item What have people tried? 
+%     \begin{itemize}
+%       \item Several people have done their own regrinds, with little scientific approach. 
+%       \item The result has been snapped camshafts, and lots of piston to valve clearance data. 
+%     \end{itemize}
+%   \item Why has no one done this yet? 
+%     \begin{itemize}
+%       \item Demand has only been slightly explored, most Miata owners skip camshafts and go straight to turbocharging. 
+%       \item Cores are unavailable therefore only a regrind is feasible.
+%     \end{itemize}
+%   \item How much piston to valve clearance is available?
+%     \begin{itemize}
+%       \item About 10 mm of lift, and the critical area is valve to valve lift during overlap.
+%     \end{itemize}
+% \end{enumerate}
 
-\subsection{Preliminary testing}
-In order to begin designing, a full understanding of the qualities of the current valvetrain must be established. The following tests were conducted: daily driving, cylinder head flow testing, chassis dyno testing, cam profiling, cylinder head measuring.
+In order to begin designing, a complete understanding of the qualities of the current valvetrain must be established. 
+This includes information about design constraints such as piston to valve clearance, and tappet diameter.
+The following tests were conducted: cam profiling, cylinder head flow testing, chassis dynomometer testing, a spring test, and cylinder head measurement.
 
-\subsubsection{Daily driving}
-The car was daily driven 140 miles a day, 5 days a week, between May and August of 2019. This allowed the driver to experience every situation possible with the car. 
-The car was great on a standstill acceleration but lost power after 5000 rpm, the clutch makes some noise upon startup but it grabs and functions well, the car pulled great vacuum in the intake manifold which helped with engine braking, engine is rated to 7000 rpm, want to take full advantage of that rpm band.
+% \subsection{Daily driving}
+% The car was daily driven 140 miles a day, 5 days a week, between May and August of 2019. This allowed the driver to experience every situation possible with the car. 
+% The car was great on a standstill acceleration but lost power after 5000 rpm, the clutch makes some noise upon startup but it grabs and functions well, the car pulled great vacuum in the intake manifold which helped with engine braking, engine is rated to 7000 rpm, want to take full advantage of that rpm band.
 
-\subsubsection{Cam profiling}
-The camshafts from the test cylinder head were removed and mounted onto an Adcole Model 911 camshaft profiling machine. 
-This machine measures the cam lobes by placing a follower on the lobe and tracking the linear displacement. This yields a plot of lobe lift vs cam degree. 
-This data was used to track valve lift while on the cylinder head. This data is also used to create a virtual lobe which can be modified in the design process.
+\subsection{Cam profiling}
+To measure the profile of the cam lobes, an Adcole Model 911 (Figure \ref{fig:adcole}) camshaft profiling machine is used. 
+The machine measures the cam lobes by placing a follower on the lobe and tracking the linear displacement with respect to rotation angle.
+From the data acquired, the lobe profile can be extracted for analysis in 4stHEAD.
 
 \begin{figure}[h] 
    \centering
@@ -146,15 +162,24 @@ This data was used to track valve lift while on the cylinder head. This data is 
    \label{fig:adcole}
 \end{figure}
 
-\subsubsection{Cylinder head flow testing}
-Another BP4W cylinder head was mounted to a flow bench and the flow through the intake and exhaust ports were tested. 
-Valve lift vs. CFM was plotted. Special attention was checked to maintain a laminar flow. From an airflow perspective, peak lobe lift was to be decided by the turbulence threshold. 
-Turbulence was not achieved with our setup (8.9mm max) so there is plenty of room for extra lift without causing a turbulent flow. 
-The car was run on a chassis dyno to plot horsepower and torque vs. engine rpm. 
-This test confirmed that power was dropping significantly at 4500 RPM. 
-We concluded that this was a poor baseline as something was restricting the exhaust flow while the engine was turning fast. 
-During the installation of the new cams it was discovered that the timing of the exhaust cam was off significantly causing an early exhaust closing event. 
-Data from this test is invalid for comparison but useful in diagnosing issues in the valvetrain beforehand. Results form similar tests with stock 1999 Miata’s are used to ballpark a baseline.
+\subsection{Cylinder head flow testing}
+A BP4W cylinder head with a degree wheel (Figure \ref{fig:Flowtest}) was mounted to a SuperFlow SF-1020 flow bench (Figure \ref{fig:SuperFlow}) and the air flow through the intake and exhaust ports were tested. 
+The flow bench works by creating a vacuum of a certain pressure and measures the volume of air travelling through the intake port, past the valve and back into the machine.
+The opposite is true for testing the exhaust.
+Using the provided degree wheel, as well as the data from the cam profiling, the valve lift can be taken as the independent variable.
+For an accurate reading of airflow, machine pressure is adjusted by the user to maintain a laminar flow of maximum velocity. 
+From an airflow perspective, peak lobe lift was to be decided by the turbulence threshold. 
+
+Valve lift vs. cubic feet per minute of air are plotted in Figure \ref{fig:Flowresult}.
+Turbulence notably, was not achieved with our setup so there is plenty of room for extra lift without causing a turbulent flow.
+In a contrast to that point, Flow efficiency (the slope) started to drop just before peak lift so any increase in valve lift beyond 0.35 inches will see diminished returns while further risking a collision between the piston and valves during overlap.
+
+\begin{figure}[h] 
+  \centering
+  \includegraphics[width=0.5\textwidth]{flowtest2.png}
+  \caption{Cylinder Head Airflow Test Setup}
+  \label{fig:Flowtest}
+\end{figure}
 
 \begin{figure}[h] 
   \centering
@@ -165,53 +190,32 @@ Data from this test is invalid for comparison but useful in diagnosing issues in
 
 \begin{figure}[h] 
   \centering
-  \includegraphics[width=0.5\textwidth]{flowtest2.png}
-  \caption{Cylinder Airflow Test Setup}
-  \label{fig:Flowtest}
-\end{figure}
-
-\begin{figure}[h] 
-  \centering
-  \includegraphics[width=0.5\textwidth]{flowresult.png}
+  \includegraphics[width=0.7\textwidth]{flowresult.png}
   \caption{Test Results}
   \label{fig:Flowresult}
 \end{figure}
 
-At peak lift (8.9mm), 188 cfm flowed in fully laminar form. 
-Flow efficiency started to drop just before peak lift so any increase in lift beyond 8.9mm will see diminished returns while further risking a collision between the piston and valves during overlap. 
-
-\subsubsection{Chassis dynomometer testing}
-The car was run on a chassis dyno to plot horsepower and torque vs. engine rpm. 
-This test confirmed that power was dropping significantly at 4500 RPM. 
-We concluded that this was a poor baseline as something was restricting the exhaust flow while the engine was turning fast. 
-During the installation of the new cams it was discovered that the timing of the exhaust cam was off significantly causing an early exhaust closing event. 
-Data from this test is invalid for comparison but useful in diagnosing issues in the valvetrain beforehand. Results form similar tests with stock 1999 Miata’s are used to ballpark a baseline.
- 
-Reaching 55 HP showed that this baseline was bad data. 
-The torque curve also shows a restriction in the exhaust assembly. Results from other similar cars were used.
-Dyno results from the Miata forums typically found the car between 110 and 115 HP. 
-Torque was in a similar range. More info can be found here: https://forum.miata.net/vb/showthread.php?t=164676
+\subsection{Chassis dynomometer testing}
+The car was run on a chassis dynomometer to plot horsepower and torque vs. engine rpm. 
+This test confirmed that the test vehicle power was dropping significantly at 4500 RPM. 
+It was concluded that this was a poor baseline as something was restricting the exhaust flow while the engine was turning fast. 
+During disassembly it was discovered that the timing of the exhaust cam was significantly misaligned causing an early exhaust closing event. 
+Data from this test is invalid for comparison but useful in diagnosing issues in the valvetrain beforehand. Results from similar tests with stock 1999 Miata’s are used to estimate a baseline.
+Publicly available dynomometer results from the Miata forums (Figure \ref{fig:dynotest} typically found the car between 110 and 115 HP at 6750 rpm with a linear growth to peak output while torque came in early and remained mostly flat until 5200 rpm. 
 
 \begin{figure}[h] 
   \centering
-  \includegraphics[width=0.5\textwidth]{Dynotest.png}
-  \caption{Chassis Dynamometer Test Setup}
+  \includegraphics[width=\textwidth]{99BoneStock1-3.jpg}
+  \caption{Dynomometer \href{https://forum.miata.net/vb/showthread.php?t=164676}{results from Miata Forum}}
   \label{fig:dynotest}
 \end{figure}
 
-\begin{figure}[h] 
-  \centering
-  \includegraphics[width=0.5\textwidth]{dynoResult.png}
-  \caption{Chassis Dynamometer Test Result}
-  \label{fig:dynoresult}
-\end{figure}
-
-\subsubsection{Spring test}
-3 randomly selected springs were tested with a spring compressor. 
-This yielded data of force vs deflection. Data was gathered at valve closed height (installed height), and peak lift of the original lobe. 
+\subsection{Spring test}
+In order to establish a minimum range of valve spring stiffness the OEM version needed to be tested.
+Three randomly selected springs from the test engine were measured with a spring compressor (Figure \ref{fig:springTest}) which uses a load cell with a caliper to measure the force of the spring at a given deformation.
+Data was gathered at valve closed height (installed height). 
 At the installed height of the spring it created a clamping force of 36 lbs. 
-This is nowhere near stable at high rpm or with boost. 
-The spring must be upgraded with the camshaft.
+It was determined that force at that magnitude posed severe risks for valve float and would require upgrading for stability reasons.
 
 \begin{figure}[h] 
   \centering
@@ -220,64 +224,66 @@ The spring must be upgraded with the camshaft.
   \label{fig:springTest}
 \end{figure}
 
-\subsubsection{Cylinder head measurement}
-Finally, crucial dimensions of the cylinder head were measured to find a suitable valve spring. 
-As it turns out, the diameter of the spring seat on the BP4W head is exactly the same as the spring seat for a 2005-2010 Ford Mustang GT. 
+\subsection{Cylinder head measurement}
+Due to the requirement of a new spring, the available width of the spring seat needed to be measured to properly fit a new spring. 
+Coincidentally, the diameter of the spring seat on the BP4W head is exactly the same as the spring seat for a 2005-2010 Ford Mustang GT. %what diameter?
 This meant that the springs were interchangeable and purchasing 400 USD springs from Japan is not required. 
 The diameter of the wear surface was also measured as this is a critical limit for peak valve velocity and lift. 
-Given the 27mm wear surface, valve velocity could not exceed 0.0093”/degree of crankshaft rotation and valve lift could not exceed 9.5 mm
+Given the 27mm wear surface, valve velocity could not exceed 0.0093”/degree of crankshaft rotation and valve lift could not exceed 9.5 mm. %what formula?
 
-\subsection{Goals}
-As determined by our flow test, an increase in valve lift will see diminishing returns on air flow while increasing duration will always let in more air thus increasing power. 
-Therefore, we can also eliminate customers need to purchase new lifters by decreasing valve lift and increasing duration. 
-A 200 USD savings for the end user (compared to Maruha) for only a tiny fraction of performance. 
+\section{Design} \label{sec:design}
+\subsection{Lobe design}
+
+As determined by our flow test, an increase in valve lift will see diminishing returns on air flow while increasing the risk of valve lift.
+Increasing the lobe duration will allow more air into the combustion chamber thus increasing opportunities to generate more power. 
+Therefore, we can also eliminate customers need to purchase new tappets by decreasing valve lift and increasing duration. 
+A 200 USD savings for the end user (compared to Maruha) for negligible performance. 
 Increasing duration by 20 degrees is comparable to Maruha’s cam as well and therefore performance should be similar between the two. 
-Valve lift was targeted to 9.2 mm
+Valve lift was targeted to 9.2 mm as constrained by the diameter of the tappet.
 
-\subsection{Development}
 Development of the lobe profile had 3 basic steps. 
 First, reverse engineer Mazda’s lobe. 
-Second, modify the lobe based on requirements and limits, and finally smooth the curve. 
-4STHead Software from Prof Blair and Associates was used for the development. 
+Second, modify the lobe based on requirements and limits, and finally, apply smoothing. 
+For these tasks, the software, 4stHEAD was used \citep{SAE_R186}. 
 Finally a valve spring needs to be selected.
 
-\subsubsection{Reverse engineering}
-With the cam profiling done, the data can be converted into a lobe profile using the 4STHead software. 
-Then, using the software’s 21st order regression, the Mazda lobe profile can be copied into a modifiable format.
-
-\subsubsection{Modifying the lobe}
+With the cam profiling data, the measurements can be converted into a lobe profile using the 4STHead software. 
+Then, using the software’s cubic spline regression, the Mazda lobe profile can be copied into a modifiable format.
 With the original lobe design now copied, we can modify our regression points and increase duration and lobe lift. 
 During this time, special consideration was taken with the acceleration and jerk plots to ensure that the cam lobe provided an even gradient of force to the springs to reduce any occurrence of valve float. 
 Keeping jerk, snap, crackle and pop as close to zero will lead to a very stable valvetrain.
-
 Smoothing can now be applied, and the base circle is reduced to accommodate for a regrind. 
-The lobe design is complete!
+The lobe design is complete.
+
 Since the base circle will be reduced the lash will dramatically increase. 
 Lash clearance is very specific, and it must fall within a certain range. 
-Too much lash, and you have a large impact load on the valve. 
-Too little lash and the valves never close. This was compensated for by using lash caps from Manley. 
-The lash caps are 0.040” thick so we made sure to grind exactly 0.040” off the base circle of the lobe. 
+Too much lash, and the valve can experience large impact loading. 
+Too little lash and the valves never close. 
+This was compensated for by using lash caps from Manley. 
+The lash caps are 0.040” thick therefore the base circle was reduced by the same amount. 
 This way, the lash only moves location, but does not grow or shrink.
 
-Here in red we can see the new lobe profile superimposed over the original blue lobe. 
-Notice that at the peak of the lobe not much grinding is done however the base circle is clearly reduced. This is a bigger cam with less material. 
-In green we have jerk, and light blue is acceleration. 
+The resulting lobes are plotted in Figure \ref{fig:lobes} in red superimposed over the original blue lobes. 
+Notice that at the peak of the lobe not much grinding is done however the base circle is significantly reduced. 
+This is a bigger cam with less inertia. 
+In green, jerk, and light blue is acceleration. 
 All units are in inches.
 
 \begin{figure}[h] 
   \centering
-  \includegraphics[width=0.5\textwidth]{lobes.png}
+  \includegraphics[width=\textwidth]{lobes.png}
   \caption{Camshaft Lobes}
   \label{fig:lobes}
 \end{figure}
 
-\subsubsection{Valve spring selection}
+\subsection{Valve spring selection}
 Comp Cams (Part 26113) was selected for this application. 
 With a 97lbf installed height clamping force there is minimal hesitation that the issue of valve float will be encountered. 
 While spring fits the spring seat in the cylinder head, it does not fit the retainer. 
 However, since the critical diameter at the top of the spring is smaller than the diameter of the retainer, the retainer could be modified by trimming on a lathe.
+Data for this spring can be found in Table \ref{tab:valve_spring_specs}.
 
-\section{Manufacturing}
+\section{Manufacturing} \label{sec:manufacturing}
 Now that the lobe is designed the challenge of creating the camshaft arose. 
 Currently, there is an international shortage on cam cores so finding a camshaft core for a Miata was quite unlikely. 
 There were some leads from China, but I was not very convinced in outsourcing that kind of manufacturing. 
@@ -297,7 +303,7 @@ Given the 150,000 miles on the engine, the oil leak and the low power, the assem
 New seals all around, the new cylinder head was built and swapped, and the engine was re-timed. 
 It was during the disassembly, process that it was discovered that the exhaust cam had skipped a few teeth on the timing belt and was running very retarded. 
 
-\section{Testing}
+\section{Results} \label{sec:results}
 After assembly, and the procedure to make the engine run the car was ready for testing. 
 Test 1… start the car and let it idle. 
 Upon starting the idle on the car had some similarities to vintage muscle cars with the “lopey” sound. 
@@ -322,7 +328,7 @@ Therefore, the failure point from the perspective of the wheel is close to 150 l
 Given that, we can estimate a total gain in engine performance of 30 lbf-ft of torque over the stock setup. 
 On a 2300 lbm car, 30 lbf-ft is a great deal of gains. 
 
-\section{The finished product}
+\section{Conclusions} \label{sec:conclusions}
 What resulted from this development is a made in USA valvetrain package for the Miata enthusiasts. 
 The camshaft features a 225 duration at 0.050” lift lobe on the intake and exhaust. 
 Up 20 degrees from the stock design. 
@@ -339,7 +345,7 @@ The new grind has a slightly rough idle.
   \label{fig:assembly}
 \end{figure}
 
-\section{Continued development}
+\subsection{Continued development}
 This product is almost ready for market, two more rounds of validation need to be done. 
 It needs to be dyno’d on the stock ECU (Engine Control Unit) and then it needs to be tuned and dyno’d again with a user tunable ECU. 
 As of right now the car runs quite well on the stock ECU. 
@@ -368,6 +374,30 @@ Between everyone on the list there is more than 200 years’ experience in their
   \item Dr. Rasim Guldiken (University of South Florida)
   \item Daniel Leyton (New River Elementary)
 \end{itemize}
+
+
+\section{Appendix} \label{sec:appendix}
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{@{}ll@{}}
+      \toprule
+      Manufacturer       & COMP Cams®    \\
+      Max Lift           & 0.57          \\
+      Installed Height   & 1.64          \\
+      Coil Bind Height   & 1.01          \\
+      O.D. of Outer      & 0.959/1.061   \\
+      I.D. of Outer      & 0.636/0.738   \\
+      Spring Style       & Beehive       \\
+      Spring Rate        & 191           \\
+      Seat Pressure      & 79.91         \\
+      Damper             & No            \\
+      \bottomrule
+  \end{tabular}
+  \caption{26113 Valve Spring Specifications}
+  \label{tab:valve_spring_specs}
+\end{table}
+
 
 
 \newpage
